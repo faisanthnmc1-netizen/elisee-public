@@ -1,0 +1,24 @@
+.page { --papier: #f5f0e4; --encre: #1e1c19; --rouge: #a5261e; background: var(--papier); color: var(--encre); }
+.une { flex: none; padding: 12px clamp(16px, 3.6vw, 60px) 0; }
+.bande { display: flex; align-items: center; gap: clamp(12px, 3vw, 44px); border-top: 7px solid; border-image: linear-gradient(to right, var(--rouge) 0 16%, var(--encre) 16% 100%) 1; border-bottom: 2px solid var(--encre); padding: 7px 0 9px; }
+.titre { appearance: none; background: transparent; border: 0; cursor: pointer; color: var(--encre); margin: 0 auto 0 0; padding: 0; font: 900 clamp(58px, 10vw, 146px)/1 Impact, "Arial Black", sans-serif; letter-spacing: -.045em; }
+.titre:focus-visible { outline: 3px solid var(--rouge); outline-offset: 2px; }
+.chat { width: clamp(50px, 7.5vw, 100px); height: auto; mix-blend-mode: multiply; }
+.signature { text-align: center; border-left: 1px solid #b3a997; padding-left: clamp(10px, 2vw, 28px); margin: 0; }
+.signature img { width: clamp(36px, 4.8vw, 68px); aspect-ratio: 1; border-radius: 50%; margin: auto; filter: sepia(.16); }
+.signature figcaption { font: italic 14px/1.2 Georgia, serif; margin-top: 4px; }
+.reprise { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; padding: 12px 0 8px; }
+.reprise h1 { font: bold clamp(23px, 3.1vw, 44px)/1.15 Georgia, serif; letter-spacing: -.04em; margin: 0; }
+.reprise p { font: 15px/1.4 system-ui,sans-serif; color: #504a41; }
+.commandes { display: flex; justify-content: flex-end; padding: 3px clamp(16px,3.6vw,60px) 8px; font-size: 14px; flex: none; }
+.page :global(.bg-red-600) { background-color: var(--rouge); }
+.page :global(.bg-white) { background-color: #fffcf5; }
+.page :global(.bg-gray-900) { background-color: var(--rouge); }
+/* Table ouverte : la manchette se réduit à une ligne de titre. */
+.compacte { padding-top: 4px; }
+.compacte .bande { border-top-width: 4px; padding: 2px 0 3px; }
+.compacte .titre { font-size: clamp(26px, 3.4vw, 40px); }
+.compacte .chat, .compacte .signature, .compacte .reprise { display: none; }
+/* Les commandes remontent sur la ligne du titre réduit, à droite (sauf en fenêtre étroite). */
+@media(min-width: 601px) { .commandesCompactes { margin-top: -44px; padding-bottom: 6px; pointer-events: none; } .commandesCompactes > * { pointer-events: auto; } }
+@media(max-width: 600px) { .signature figcaption {font-size: 11px;} .reprise p {font-size: 13px;} .commandes {justify-content: flex-start;} }
